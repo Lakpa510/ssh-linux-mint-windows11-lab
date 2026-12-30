@@ -1,3 +1,4 @@
+![Lakpa Sherpa — IT Support Technician and Network Support Assistant](banner.gif)
 # SSH Remote Access Lab — Linux Mint VM and Windows 11
 
 By **Lakpa Sherpa**, IT Support Technician and Network Support Assistant, Kathmandu, Nepal. GitHub: [lakpa510](https://github.com/lakpa510) · LinkedIn: [Lakpa Sherpa](https://www.linkedin.com/in/-lakpasherpa/)
