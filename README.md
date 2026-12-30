@@ -268,20 +268,30 @@ Note: SSH password login to Windows needs the account password. A Windows Hello 
 
 ## Screenshots
 
-Add real screenshots from the lab. Do not use stock images.
+Real screenshots from this lab, in the order the work was done.
 
 | File | What it proves |
 |---|---|
-| `screenshots/01-topology.png` | Windows host, VMware NAT network, and Mint VM |
-| `screenshots/02-mint-ssh-service.png` | `systemctl status ssh` showing active |
-| `screenshots/03-mint-listening-port-22.png` | `ss` output showing `sshd` on port 22 |
-| `screenshots/04-windows-port-test.png` | `TcpTestSucceeded : True` |
-| `screenshots/05-windows-to-mint-login.png` | Windows SSH session with `whoami` and `hostname` |
-| `screenshots/06-key-based-login.png` | Login using the Ed25519 key |
-| `screenshots/07-scp-file-transfer.png` | SCP copy and remote `cat` proof |
-| `screenshots/08-mint-to-windows-login.png` | Optional reverse SSH session |
+| `screenshots/01-install-openssh-server.png` | OpenSSH server installation on Linux Mint |
+| `screenshots/02-ssh-service-status.png` | SSH service status on Linux Mint |
+| `screenshots/03-ping-from-windows.png` | Windows 11 ping to the Mint VM with 0% packet loss |
+| `screenshots/04-windows-port-test.png` | `Test-NetConnection` to TCP port 22 with `TcpTestSucceeded : True` |
+| `screenshots/05-windows-to-mint-ssh-login.png` | First SSH login from Windows 11 to Linux Mint, host key accepted |
+| `screenshots/06-scp-file-transfer.png` | SCP file transfer from Linux Mint to Windows 11, 100% complete |
 
-Before uploading, hide passwords, private keys, public IP addresses, and personal email addresses. A public key is safe to share; a private key must never be uploaded. Add each screenshot embed only in the same commit as its image file so no broken images are published.
+![Installing OpenSSH server on Linux Mint with apt](screenshots/01-install-openssh-server.png)
+
+![Linux Mint OpenSSH server service active and running](screenshots/02-ssh-service-status.png)
+
+![Windows 11 ping to Linux Mint VM 192.168.146.10 with 0 percent packet loss](screenshots/03-ping-from-windows.png)
+
+![Windows 11 Test-NetConnection to Linux Mint SSH port 22 succeeded](screenshots/04-windows-port-test.png)
+
+![SSH login from Windows 11 PowerShell to Linux Mint VM accepting the host key](screenshots/05-windows-to-mint-ssh-login.png)
+
+![SCP file transfer from Linux Mint VM to Windows 11 completed 100 percent](screenshots/06-scp-file-transfer.png)
+
+Before uploading, hide passwords, private keys, public IP addresses, and personal email addresses. A public key is safe to share; a private key must never be uploaded.
 
 ## Troubleshooting
 
