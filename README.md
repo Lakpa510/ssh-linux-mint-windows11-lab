@@ -4,7 +4,7 @@ By **Lakpa Sherpa**, IT Support Technician and Network Support Assistant, Kathma
 
 How to connect Windows 11 to a Linux Mint VM using SSH: this lab documents Secure Shell (SSH) remote access between a Windows 11 host and a Linux Mint virtual machine running in VMware, including OpenSSH server setup, password authentication, Ed25519 key generation and removal, password-only SSH configuration, SCP file transfer, verification, and troubleshooting.
 
-**Skills proved:** SSH, OpenSSH, Linux Mint, Windows 11, VMware, TCP port 22, IP addressing, password authentication, SSH server configuration, Ed25519 key management, SCP file transfer, remote troubleshooting
+**Skills proved:** SSH, OpenSSH, Linux Mint, Windows 11, VMware, TCP port 22, IP addressing, password authentication, SSH server configuration, Ed25519 key-based authentication and key management, SCP file transfer, remote troubleshooting
 
 ## Project Overview
 
@@ -273,11 +273,15 @@ Real screenshots from this lab, in the order the work was done.
 | File | What it proves |
 |---|---|
 | `screenshot/01-install-openssh-server.png` | OpenSSH server installation on Linux Mint |
-| `screenshot/02-ssh-service-status.png` | SSH service status on Linux Mint |
+| `screenshot/02-ssh-service-status.png` | SSH service active and running on Linux Mint |
 | `screenshot/03-ping-from-windows.png` | Windows 11 ping to the Mint VM with 0% packet loss |
 | `screenshot/04-windows-port-test.png` | `Test-NetConnection` to TCP port 22 with `TcpTestSucceeded : True` |
 | `screenshot/05-windows-to-mint-ssh-login.png` | First SSH login from Windows 11 to Linux Mint, host key accepted |
-| `screenshot/06-scp-file-transfer.png` | SCP file transfer from Linux Mint to Windows 11, 100% complete |
+| `screenshot/06-ssh-key-based-login.png` | SSH login using the Ed25519 key, no password prompt |
+| `screenshot/07-remove-public-key-linux-config.png` | Public key removed from `authorized_keys` and password-only SSH configuration applied on Mint |
+| `screenshot/08-password-only-login-test.png` | Password-only login test with `PubkeyAuthentication=no` |
+| `screenshot/09-remove-windows-key-final-login.png` | Windows key files deleted, final password login succeeds |
+| `screenshot/10-scp-file-transfer.png` | SCP file transfer from Linux Mint to Windows 11, 100% complete |
 
 ![Installing OpenSSH server on Linux Mint with apt](screenshot/01-install-openssh-server.png)
 
@@ -289,7 +293,15 @@ Real screenshots from this lab, in the order the work was done.
 
 ![SSH login from Windows 11 PowerShell to Linux Mint VM accepting the host key](screenshot/05-windows-to-mint-ssh-login.png)
 
-![SCP file transfer from Linux Mint VM to Windows 11 completed 100 percent](screenshot/06-scp-file-transfer.png)
+![SSH key-based login from Windows 11 to Linux Mint without a password prompt](screenshot/06-ssh-key-based-login.png)
+
+![Removing the SSH public key and applying password-only SSH configuration on Linux Mint](screenshot/07-remove-public-key-linux-config.png)
+
+![Testing password-only SSH login from Windows 11 with public-key authentication disabled](screenshot/08-password-only-login-test.png)
+
+![Deleting the Ed25519 key files on Windows 11 and verifying password SSH login](screenshot/09-remove-windows-key-final-login.png)
+
+![SCP file transfer from Linux Mint VM to Windows 11 completed 100 percent](screenshot/10-scp-file-transfer.png)
 
 Before uploading, hide passwords, private keys, public IP addresses, and personal email addresses. A public key is safe to share; a private key must never be uploaded.
 
