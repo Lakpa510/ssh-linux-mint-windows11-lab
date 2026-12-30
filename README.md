@@ -338,3 +338,4 @@ Before uploading, hide passwords, private keys, public IP addresses, and persona
 ## CV Line
 
 Configured OpenSSH remote access between Windows 11 and a Linux Mint VMware VM, including static IP addressing, password authentication, SSH server configuration, Ed25519 key generation and removal, SCP file transfer, and connection troubleshooting.
+<img src="footer-wave.gif" width="100%" alt=""/>
