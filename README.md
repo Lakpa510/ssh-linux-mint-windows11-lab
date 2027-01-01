@@ -1,7 +1,8 @@
 ![Lakpa Sherpa | IT Support Technician and Network Support Assistant](banner.gif)
 # SSH Remote Access Lab | Linux Mint VM and Windows 11
 
-By **Lakpa Sherpa**, IT Support Technician and Network Support Assistant, Kathmandu, Nepal. GitHub: [lakpa510](https://github.com/lakpa510) · LinkedIn: [Lakpa Sherpa](https://www.linkedin.com/in/-lakpasherpa/)
+<p align="center">By <b></b>Lakpa Sherpa</b>, IT Support Technician and Network Support Assistant, Kathmandu, Nepal.</br> 
+GitHub: (https://github.com/lakpa510) | LinkedIn: (https://www.linkedin.com/in/-lakpasherpa/)</p align="center">
 
 How to connect Windows 11 to a Linux Mint VM using SSH: this lab documents Secure Shell (SSH) remote access between a Windows 11 host and a Linux Mint virtual machine running in VMware, including OpenSSH server setup, password authentication, Ed25519 key generation and removal, password-only SSH configuration, SCP file transfer, verification, and troubleshooting.
 
