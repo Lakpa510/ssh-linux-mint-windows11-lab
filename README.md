@@ -1,5 +1,5 @@
-![Lakpa Sherpa — IT Support Technician and Network Support Assistant](banner.gif)
-# SSH Remote Access Lab — Linux Mint VM and Windows 11
+![Lakpa Sherpa | IT Support Technician and Network Support Assistant](banner.gif)
+# SSH Remote Access Lab | Linux Mint VM and Windows 11
 
 By **Lakpa Sherpa**, IT Support Technician and Network Support Assistant, Kathmandu, Nepal. GitHub: [lakpa510](https://github.com/lakpa510) · LinkedIn: [Lakpa Sherpa](https://www.linkedin.com/in/-lakpasherpa/)
 
@@ -31,7 +31,7 @@ flowchart LR
 |---|---|---|---|---|
 | Windows 11 host | SSH client | VMware VMnet8 adapter | Check with `ipconfig` | Usually `192.168.146.1` on this NAT network |
 | Linux Mint VM | SSH server | `ens33` | `192.168.146.10/24` | Static IP |
-| VMware NAT gateway | Gateway / DNS | — | `192.168.146.2` | Existing lab gateway |
+| VMware NAT gateway | Gateway / DNS | - | `192.168.146.2` | Existing lab gateway |
 
 > Replace `test` and `<windows-username>` in the commands below with the real usernames. Never publish a password or a private key in this repository.
 
@@ -55,7 +55,7 @@ hostname
 whoami
 ```
 
-## Part A — Install OpenSSH Server on Linux Mint
+## Part A - Install OpenSSH Server on Linux Mint
 
 Run on Linux Mint:
 
@@ -81,7 +81,7 @@ sudo ss -tulnp | grep :22
 
 Expected result: `sshd` listening on `0.0.0.0:22` and/or `[::]:22`.
 
-## Part B — Connect from Windows 11 to Linux Mint
+## Part B - Connect from Windows 11 to Linux Mint
 
 Run in Windows PowerShell or Windows Terminal:
 
@@ -109,7 +109,7 @@ uptime
 exit
 ```
 
-## Part C — Generate an Ed25519 Key Pair
+## Part C - Generate an Ed25519 Key Pair
 
 Password login works, but key-based login is the professional standard. Generate an Ed25519 key pair on Windows:
 
@@ -156,7 +156,7 @@ sudo systemctl restart ssh
 sudo systemctl status ssh
 ```
 
-## Part D — Restore Password-Only SSH Authentication
+## Part D - Restore Password-Only SSH Authentication
 
 - Backed up the existing `authorized_keys` file.
 - Removed the Windows client's Ed25519 public key from `authorized_keys`.
@@ -203,7 +203,7 @@ ssh test@192.168.146.10
 
 Final result: normal SSH login prompts for the Linux password and succeeds. To use a key again later, remove `/etc/ssh/sshd_config.d/99-password-login.conf`, restart SSH, generate a new key pair, and copy the new public key to Mint.
 
-## Part E — File Transfer with SCP
+## Part E - File Transfer with SCP
 
 SCP file transfer was completed successfully in this lab. Run SCP from Windows PowerShell when Windows is the local side; a Windows drive path such as `E:\` is not understood inside the Linux session. Create a test file on Windows and copy it to Mint:
 
@@ -215,7 +215,7 @@ ssh test@192.168.146.10 "cat ~/test.txt"
 
 This proves SSH is also a secure file-transfer channel for support work such as moving logs, scripts, and configuration backups.
 
-## Part F — Optional: Connect from Linux Mint to Windows 11
+## Part F - Optional: Connect from Linux Mint to Windows 11
 
 Install and start OpenSSH Server on Windows. Run PowerShell as Administrator:
 
